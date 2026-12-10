@@ -92,3 +92,13 @@ body:after{content:'';position:fixed;inset:-3%;z-index:-1;pointer-events:none;op
 .cover-type-dark i,.cover-type-dark em{color:#37d3f5}
 .cover-type .cover-file-name{background:var(--ink);color:var(--paper);padding:0 6px}.cover-type .file-extension{display:none}
 .cover-type-paper{background:#eae9dc;color:var(--ink)}.cover-type-paper i{color:#d62728}
+
+/* celular: hero em fluxo normal, sem sobreposição */
+@media(max-width:700px){
+.desktop-stage{height:auto!important;min-height:0!important;max-height:none!important;display:flex;flex-direction:column;gap:30px;padding:24px 23px 20px}
+.desktop-shortcuts,.hero-copy,.hero-collage,.stage-bottom{position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;translate:none!important;transform:none!important}
+.desktop-shortcuts{display:flex;justify-content:center;gap:12px}
+.hero-collage{width:100%!important;max-width:390px;height:auto!important;align-self:center}
+.stage-bottom{flex-wrap:wrap}
+}
+#edit-images[hidden]{display:none!important}

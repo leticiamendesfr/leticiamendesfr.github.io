@@ -111,3 +111,6 @@ $('#export-media').addEventListener('click',async()=>{
 records().then(images=>{images.forEach(record=>mediaURLs.set(record.id,URL.createObjectURL(record.blob)));renderMedia();}).catch(()=>{});
 route();
 window.addEventListener('load',()=>{if(!location.hash||location.hash==='#inicio')window.scrollTo({top:0,behavior:'instant'});});
+
+// botão de edição só aparece localmente ou com ?editar
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!location.search.includes('editar'))$('#edit-images').hidden=true;
