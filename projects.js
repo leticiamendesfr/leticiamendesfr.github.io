@@ -2,12 +2,19 @@
 const publishedMedia = {
   "clickbus-1": "clickbus-dashboard.png",
   "clickbus-2": "clickbus-grafana.png",
-  "maestro-1": "maestro-artifacts.jpg",
-  "maestro-2": "maestro-architecture.svg",
-  "hostel-1": "hostel-architecture.svg",
-  "hostel-2": "hostel-script-structure.svg",
-  "study-1": "study-agent-architecture.svg",
-  "study-2": "study-agent-architecture.svg"
+  "study-agent-1": "study-agent-architecture.svg",
+  "study-agent-2": "study-dashboard-hoje.jpg",
+  "study-agent-3": "study-dashboard-estudar.jpg",
+  "fraude-1": "fraude-1.jpg",
+  "fraude-2": "fraude-2.jpg",
+  "fraude-3": "fraude-3.jpg",
+  "fraude-4": "fraude-4.jpg",
+  "fraude-5": "fraude-5.jpg",
+  "aulas-1": "aulas-gravando.jpg",
+  "aulas-2": "aulas-transcricao.jpg",
+  "aulas-3": "aulas-slides.jpg",
+  "aulas-4": "aulas-apostila.jpg",
+  "aulas-5": "aulas-architecture.svg"
 };
 
 const projects = {
@@ -17,9 +24,12 @@ const projects = {
     "type": "Tutor de IA Autônomo & RAG Híbrido",
     "status": "Em operação",
     "context": "Educação Superior / Ciência de Dados & IA",
-    "intro": "Assistente de estudos autônomo e de nível de produção: RAG Híbrido com HNSW e Full-Text Search via Reciprocal Rank Fusion (RRF), raciocínio multimodal com Gemini 2.0 Flash e orquestração assíncrona orientada a eventos no n8n.",
+    "intro": "Assistente de estudos que responde só com base no material do curso: RAG híbrido (vetores com HNSW + full-text em português, combinados por Reciprocal Rank Fusion), respostas com gpt-oss-120b no Groq, voz pelo Whisper e fotos analisadas pelo Gemini 2.5 Flash, tudo orquestrado no n8n.",
     "tags": [
-      "Gemini 2.0 Flash",
+      "gpt-oss-120b (Groq)",
+      "Whisper large-v3",
+      "Gemini 2.5 Flash",
+      "gemini-embedding-001",
       "PostgreSQL",
       "pgvector",
       "HNSW Indexing",
@@ -42,15 +52,15 @@ const projects = {
       ],
       [
         "3. Solucionador Multimodal de Imagens (Vision Solver)",
-        "Buffer binário no n8n que despacha fotos tiradas pelo Telegram (lousas de aula, diagramas de arquitetura, esquemas relacionais ou prints de erro no terminal) diretamente para o Gemini 2.0 Flash com contexto de 1 milhão de tokens, gerando diagnóstico de causa-raiz e solução imediata."
+        "Buffer binário no n8n que despacha fotos tiradas pelo Telegram (lousas de aula, diagramas de arquitetura, esquemas relacionais ou prints de erro no terminal) para o Gemini 2.5 Flash, que explica o que está na imagem ou aponta a causa do erro."
       ],
       [
         "4. Orquestração com Custo Zero ($0/mês)",
-        "Pipeline completo operando 24/7 com R$ 0 de custo de nuvem: n8n orquestrando webhooks e roteamentos assíncronos, Supabase no free-tier de banco relacional e vetorial, e Google AI Studio API aproveitando as cotas do Gemini."
+        "Pipeline completo com custo zero: n8n orquestrando webhooks e roteamentos, Supabase no plano gratuito como banco relacional e vetorial, LLM e voz no Groq (cerca de 1.000 requisições por dia, contra 20 do plano gratuito do Gemini na época) e o Gemini usado só para embeddings e imagens."
       ]
     ],
     "diagram": "study-agent-architecture.svg",
-    "diagramCaption": "Arquitetura do StudyAgent: roteamento multimodal via Telegram e Web, orquestração n8n, Supabase com pgvector HNSW + FTS em português e inferência Gemini 2.0 Flash.",
+    "diagramCaption": "Arquitetura do StudyAgent: roteamento multimodal via Telegram e Web, orquestração n8n, Supabase com pgvector HNSW + FTS em português e respostas geradas pelo gpt-oss-120b no Groq.",
     "architecture": [
       [
         "Ingestão & Roteamento",
@@ -66,12 +76,12 @@ const projects = {
       ],
       [
         "Raciocínio & Resposta",
-        "Geração multimodal com Gemini 2.0 Flash e entrega formatada no Telegram e Dashboard."
+        "Resposta gerada pelo gpt-oss-120b (Groq) apenas com os trechos recuperados, citando matéria e arquivo, entregue no Telegram e no dashboard."
       ]
     ],
     "gallery": [
       "Arquitetura: pipeline de ingestão, roteamento assíncrono e recuperação híbrida",
-      "Fluxo de resolução: visão multimodal para diagramas, código e fórmulas"
+      "Dashboard, aba Hoje: o próximo passo da fase, o checklist com o progresso e o Copilot para perguntar sobre o material", "Dashboard, aba Estudar: sessão de foco com timer, revisão de 2 minutos, quiz e caderno de erros"
     ],
     "link": "https://github.com/leticiamendesfr",
     "linkText": "Ver repositório no GitHub",
@@ -108,7 +118,7 @@ const projects = {
     ],
     "brief": {
       "problem": "Como construir um tutor de IA verdadeiramente confiável para estudos avançados em Data Science sem alucinar comandos e diagramas?",
-      "delivery": "Agente autônomo com RAG Híbrido (HNSW + BM25 via RRF), visão multimodal Gemini 2.0 Flash e n8n operando a custo zero.",
+      "delivery": "Agente com RAG híbrido (HNSW + full-text via RRF), voz, análise de fotos e n8n operando a custo zero.",
       "focus": "Advanced RAG → HNSW & Reciprocal Rank Fusion → Multimodal Vision → Orquestração n8n",
       "learning": "Implementar padrões de engenharia de IA de nível de produção que superam as limitações do RAG ingênuo."
     }
@@ -218,217 +228,103 @@ const projects = {
       "learning": "Traduzir grandes volumes de dados transacionais em modelos preditivos que orientam decisões reais de retenção e produto."
     }
   },
-
-  "maestro": {
-    "title": "Automação Assistida de Dados e Operações",
-    "category": "Automação & Aplicação",
-    "type": "Sistema de Automação Assistida",
-    "status": "Em operação local",
-    "context": "Automação de Rotinas e Dados Operacionais",
-    "intro": "Sistema de Automação Assistida de Dados e Operações: extração do Drive, varredura de duplicatas/nulos, conformidade com LGPD, geração automática de planilhas/laudos e automação web com Playwright.",
-    "tags": [
-      "Node.js",
-      "JavaScript",
-      "Playwright",
-      "Google Drive API",
-      "LGPD & Privacy",
-      "XLSX / PDFKit",
-      "OmniRoute"
-    ],
+  "fraude": {
+    "title": "Detecção de fraudes em cartão de crédito",
+    "category": "Ciência de dados / projeto individual",
+    "type": "Classificação com dados desbalanceados",
+    "status": "Concluído",
+    "context": "Dataset público do Kaggle (transações europeias, 2 dias)",
+    "intro": "Um modelo que aponta transações suspeitas, avaliado do jeito que importa para quem paga a conta: quanto dinheiro se perde com fraude que passa e quanto custa bloquear o cartão de um cliente honesto.",
+    "tags": ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "Random Forest", "Regressão Logística"],
     "sections": [
-      [
-        "O que o sistema automatiza",
-        "Este projeto foi desenvolvido como um Sistema de Automação Assistida de Dados e Operações projetado para eliminar gargalos manuais e transformar fluxos operacionais lentos em rotinas ágeis, seguras e rastreáveis."
-      ],
-      [
-        "1. Extração e Leitura no Google Drive",
-        "Integração automatizada com a API do Google Workspace para download, leitura e extração programática de arquivos e planilhas diretamente da nuvem, eliminando uploads manuais."
-      ],
-      [
-        "2. Varredura Estrutural de Dados",
-        "Inspeção automática de colunas em bases de até 50 mil linhas, detectando instantaneamente campos nulos, formatos inconsistentes e registros duplicados sem risco de falha humana."
-      ],
-      [
-        "3. Limpeza de Dados Pessoais (LGPD)",
-        "Mecanismo de conformidade e governança que identifica, limpa e mascara dados pessoais e sensíveis antes de qualquer processamento ou exportação, garantindo total segurança regulatória."
-      ],
-      [
-        "4. Geração Automática de Planilhas e Laudos PDF",
-        "Compilação de resultados e geração automática de planilhas Excel (XLSX) perfeitamente formatadas com totais exatos em centavos inteiros (livre de alucinações matemáticas), além de laudos executivos resumidos em PDF."
-      ],
-      [
-        "5. Navegação Web Autônoma com Playwright",
-        "Scripts de navegação com Playwright para acessar sistemas web, validar fontes externas e capturar telas com evidências operacionais de forma 100% automatizada."
-      ]
+      ["O problema", "Fraude é rara: são 492 casos em 284.807 transações, 0,17% do total. Um modelo que diga que nenhuma compra é fraude acerta 99,83% das vezes e não serve para nada. Por isso, desde o começo, deixei a acurácia de lado e olhei para precisão, recall e PR-AUC."],
+      ["O que os dados mostraram", "As fraudes não são compras enormes: a mediana é de cerca de $9 e a média de $122. Quem frauda compra valores comuns para não chamar atenção. De madrugada, as compras normais caem bastante e as fraudes não caem na mesma proporção. Entre as variáveis anonimizadas, V17, V14, V12 e V10 foram as mais ligadas à fraude."],
+      ["Os modelos", "Separei treino e teste mantendo a mesma proporção de fraudes (estratificado) e padronizei valor e horário usando só o treino, para não vazar informação. Testei Regressão Logística e Random Forest, os dois com peso maior para a classe rara. A Random Forest ganhou com folga: PR-AUC de 0,859 contra 0,760. Ela pegou 73 das 98 fraudes do teste (recall de 74%) e errou só 3 bloqueios (precisão de 96%). A Regressão Logística pegava mais fraudes, mas bloqueava 1.386 clientes honestos."],
+      ["A decisão pelo custo, não pela métrica", "O modelo devolve uma probabilidade, e o padrão é bloquear a partir de 50%. Fiz a conta do prejuízo: fraude que passa custa o valor da compra, e bloqueio indevido custa uma estimativa de $10 de atrito com o cliente. Testando vários limiares, o menor prejuízo aparece bloqueando a partir de 12%. No conjunto de teste, o custo cai de cerca de $4.500 (com 50%) para $2.060."],
+      ["O que eu faria diferente", "Escolhi o limiar olhando o próprio conjunto de teste, então o $2.060 é otimista. O certo seria escolher numa validação separada e só confirmar no teste. O custo de $10 por bloqueio indevido também é uma suposição minha; com o número real de uma operadora, o limiar ideal muda."]
     ],
-    "diagram": "maestro-architecture.svg",
-    "diagramCaption": "Arquitetura do sistema: integração Google Drive API, pipeline determinístico de higienização e LGPD, navegação Playwright, geração de relatórios XLSX/PDF e IA consultiva.",
+    "diagram": "fraude-4.jpg",
+    "diagramCaption": "Matrizes de confusão dos dois modelos no conjunto de teste e curvas precision-recall: a Random Forest (PR-AUC 0,859) supera a Regressão Logística (0,760).",
     "architecture": [
-      [
-        "Ingestão & Extração",
-        "Conexão com Google Drive API para leitura automática de planilhas e documentos operacionais."
-      ],
-      [
-        "Validação & LGPD",
-        "Varredura de nulos, duplicatas e sanitização de dados sensíveis para conformidade legal."
-      ],
-      [
-        "Motor Determinístico",
-        "Aritmética exata em centavos inteiros para cálculo de valores financeiros sem alucinação de LLMs."
-      ],
-      [
-        "Automação Web & Entregáveis",
-        "Navegação automatizada com Playwright e geração sob demanda de arquivos XLSX e laudos em PDF."
-      ]
+      ["1. Entender os dados", "284.807 transações, nenhum valor faltando, 0,17% de fraude. Variáveis V1 a V28 já vêm anonimizadas (PCA)."],
+      ["2. Análise exploratória", "Distribuição das classes em escala log, valor e horário das fraudes, correlação das variáveis com a fraude."],
+      ["3. Preparação", "Divisão 80/20 estratificada e padronização de valor e horário só com o treino."],
+      ["4. Modelagem", "Regressão Logística e Random Forest com class_weight balanceado, comparadas por precisão, recall e PR-AUC."],
+      ["5. Decisão de negócio", "Curva de prejuízo por limiar: custo de fraude perdida contra custo de bloqueio indevido."]
     ],
     "gallery": [
-      "Painel de controle: arquivos processados, pendências mapeadas e laudos gerados",
-      "Arquitetura: pipeline de ingestão, validação de regras de negócio e automação"
+      "O desbalanceamento: 284.315 transações legítimas contra 492 fraudes (escala logarítmica)",
+      "Valor e horário: fraudes têm valores comuns e não diminuem de madrugada como as compras normais",
+      "As variáveis mais ligadas à fraude; V17, V14, V12 e V10 com correlação negativa forte",
+      "Matrizes de confusão e curvas precision-recall dos dois modelos",
+      "Prejuízo total por limiar de bloqueio: o mínimo fica perto de 12%, bem abaixo do padrão de 50%"
     ],
-    "link": "https://github.com/leticiamendesfr",
-    "linkText": "Ver no GitHub",
-    "note": "Desenvolvido como ferramenta de automação para acelerar rotinas reais de equipes operacionais e analíticas.",
+    "link": "https://github.com/leticiamendesfr/deteccao-fraude-cartao",
+    "linkText": "Ver notebook no GitHub",
+    "note": "Projeto individual em Python, feito no Google Colab com o dataset público Credit Card Fraud Detection (Kaggle / ULB).",
     "decisions": [
-      [
-        "Cálculo Determinístico vs. IA Generativa",
-        "Usar código estrito e matemática exata em centavos para números financeiros, reservando IA apenas para consultas e síntese de texto."
-      ],
-      [
-        "Tratamento de Privacidade Nativo",
-        "Garantir conformidade com a LGPD diretamente no pipeline antes de expor dados a outros módulos ou modelos."
-      ],
-      [
-        "Saídas Prontas para Decisão",
-        "Gerar simultaneamente a planilha detalhada para o analista e o laudo em PDF para a liderança."
-      ]
+      ["PR-AUC no lugar de acurácia", "Com 0,17% de fraude, acurácia alta não quer dizer nada; precisão e recall mostram quanto o modelo pega e quanto erra."],
+      ["Peso maior para a classe rara", "Usei class_weight balanceado nos dois modelos em vez de descartar ou inventar linhas."],
+      ["Padronizar só com o treino", "O scaler aprende com o treino e só é aplicado no teste, para o modelo não ver nada do teste antes da hora."],
+      ["Limiar escolhido pelo prejuízo", "Troquei o corte padrão de 50% pelo que minimiza o custo de fraudes perdidas mais bloqueios indevidos."]
     ],
     "validation": [
-      [
-        "Testes Locais Automatizados",
-        "Suíte de testes cobrindo parsing monetário, ausência de campos obrigatórios e geração correta de arquivos XLSX/PDF."
-      ],
-      [
-        "Confiabilidade Operacional",
-        "Operação determinística validada com bases reais sem inserção de dados sintéticos substitutos."
-      ]
+      ["Teste separado", "56.962 transações (98 fraudes) nunca usadas no treino, com a mesma proporção de fraude."],
+      ["Resultado da Random Forest", "Precisão 96%, recall 74%, PR-AUC 0,859; 3 bloqueios indevidos em quase 57 mil compras."],
+      ["Limitação assumida", "O limiar foi escolhido no próprio teste, então o custo de $2.060 é otimista."]
     ],
-    "resources": [
-      [
-        "Abrir Captura da Interface",
-        "maestro-artifacts.jpg"
-      ],
-      [
-        "Abrir Diagrama de Arquitetura",
-        "maestro-architecture.svg"
-      ]
-    ],
+    "resources": [],
     "brief": {
-      "problem": "Como eliminar o retrabalho manual em rotinas operacionais, conferência de planilhas, conformidade de dados e checagem web?",
-      "delivery": "Workstation de automação assistida com leitura no Drive, validação de dados, mascaramento LGPD, automação Playwright e geração de XLSX/PDF.",
-      "focus": "Automação assistida → Processamento determinístico → Conformidade LGPD → Entregáveis executivos",
-      "learning": "Construir ferramentas robustas que automatizam processos de verdade e resolvem dores operacionais de ponta a ponta."
+      "problem": "Como decidir quando bloquear uma transação se fraude é rara e os dois tipos de erro custam dinheiro?",
+      "delivery": "Modelo Random Forest com limiar de bloqueio escolhido pelo menor prejuízo.",
+      "focus": "Dados desbalanceados → PR-AUC → custo do erro → limiar de decisão",
+      "learning": "A métrica certa depende do negócio: acurácia engana e o limiar padrão de 50% raramente é o melhor."
     }
   },
-
-  "hostel": {
-    "title": "Hostel Reels Lab",
-    "category": "IA e Conteúdo",
-    "type": "Laboratório de IA & Multiagente",
-    "status": "Protótipo documentado",
-    "context": "Hospitalidade / Inteligência de Conteúdo",
-    "intro": "Laboratório de inteligência de conteúdo baseado em agentes de IA: análise de retenção, segmentação de personas de viajantes e geração de roteiros com testes A/B e validação humana.",
-    "tags": [
-      "Gemini AI",
-      "React",
-      "TypeScript",
-      "Multi-Agent",
-      "Prompt Engineering",
-      "Human-in-the-Loop"
-    ],
+  "aulas": {
+    "title": "Do vídeo à apostila",
+    "category": "Ferramenta pessoal / em uso",
+    "type": "Extensão do Chrome",
+    "status": "Uso nos meus estudos; falta testar numa instalação limpa do Chrome",
+    "context": "Estudar por cursos longos em vídeo",
+    "intro": "Uma extensão do Chrome que escuta a aula comigo: transcreve em português, anota o minuto de cada trecho, guarda o slide que estava na tela e, no fim, me entrega uma apostila no Notion.",
+    "tags": ["JavaScript", "Chrome Extensions MV3", "Gemini", "Whisper (Groq/OpenAI)", "Notion API", "Cloudflare Worker"],
     "sections": [
-      [
-        "O Desafio de Produção de Conteúdo",
-        "No setor de hospitalidade (hostels e pousadas), a produção de vídeos curtos (Reels/TikTok) costuma ser descentralizada, demorada e desconectada das taxas de conversão em reservas reais. O objetivo foi criar um sistema capaz de traduzir referências e dados de engajamento em roteiros estratégicos estruturados."
-      ],
-      [
-        "Decodificação de Padrões e Retenção",
-        "O sistema analisa vídeos de referência e dados de desempenho para extrair ganchos visuais (hooks), velocidade de cortes, gatilhos de retenção e chamadas para ação (CTAs) de alta eficácia."
-      ],
-      [
-        "Segmentação em 4 Personas de Hóspedes",
-        "A IA adapta a mensagem para quatro perfis distintos de viajantes: Mochileiro Econômico (foco em custo-benefício e socialização), Nômade Digital (foco em coworking, Wi-Fi e produtividade), Grupo de Amigos (experiências coletivas e festas) e Viajante Solo (segurança, acolhimento e comunidade)."
-      ],
-      [
-        "Esteira de Testes A/B & Human-in-the-Loop",
-        "Para cada ideia, o sistema gera variações controladas de abordagem (A/B) e envia para uma fila de aprovação humana, garantindo que nenhum conteúdo seja publicado sem alinhamento com a identidade e o tom de voz da marca."
-      ]
+      ["Por que eu fiz", "Boa parte do que eu estudo está em cursos longos em vídeo, em plataformas de curso e no YouTube, com aulas de 10 minutos a 2 horas. Na hora de revisar, eu não conseguia achar onde o professor tinha explicado tal coisa. Acabava assistindo tudo de novo ou desistindo."],
+      ["Como ela funciona no meu dia", "Abro a aula, aperto um atalho e sigo assistindo. A extensão vai cortando a fala nas pausas e transcrevendo cada pedaço. Cada trecho fica com o minuto do vídeo, o print do slide (só quando ele muda) e as anotações que eu faço na hora. Quando a aula acaba, peço a apostila e, com um clique, ela vai para o meu Notion."],
+      ["O que ela faz que um transcritor comum não faz", "A maioria dos transcritores só ouve o áudio e devolve um bloco de texto. Esta também olha a tela: guarda o slide quando ele muda, copia o texto dele (tópicos, fórmulas, código) e escreve uma explicação curta quando aparece um diagrama ou gráfico. Funciona em qualquer site com vídeo, sem depender de legenda pronta. Dá um duplo clique num minuto da transcrição e o vídeo pula para aquele ponto. As minhas anotações ficam presas ao minuto em que eu escrevi. E dá para perguntar ao curso inteiro: a resposta cita a aula e o minuto, e quando o assunto não foi falado ela diz que não encontrou, em vez de inventar."],
+      ["Uma apostila de verdade, não um resumo solto", "A apostila sai organizada em capítulos com o tempo de cada um, os conceitos e fórmulas dos slides, as minhas notas, um checklist prático e cinco perguntas de revisão com gabarito. No Notion, cada aula vira uma linha de um banco de dados, com status \"a revisar\", para eu controlar o que já estudei."],
+      ["Feita para custar zero", "Uma regra minha desde o começo foi não pagar nada. Por isso ela não envia trechos de silêncio, alterna entre chaves e serviços (Gemini, Groq, OpenAI) quando um deles atinge o limite e só tira print quando o slide muda. Foi aqui que eu mais aprendi: muita coisa quebrava por limite de API, não por erro no código."],
+      ["Sobre o nome", "Dentro da extensão ela se chama manent, de uma frase em latim: verba volant, scripta manent, que quer dizer \"as palavras faladas voam, as escritas permanecem\". É bem a ideia: a aula falada passa, a apostila fica."]
     ],
-    "diagram": "hostel-architecture.svg",
-    "diagramCaption": "Fluxo do Hostel Reels Lab: ingestão de referências, extração de padrões, orquestração de personas com LLM, testes A/B e fila de revisão humana.",
+    "diagram": "aulas-architecture.svg",
+    "diagramCaption": "O caminho de uma aula: a extensão captura a aba, corta a fala nas pausas, transcreve (trocando de serviço se um falhar), organiza num caderno pesquisável e publica a apostila no Notion.",
     "architecture": [
-      [
-        "Entrada de Referências",
-        "Coleta de métricas e estrutura de vídeos de referência do mercado de viagens."
-      ],
-      [
-        "Motor de IA Generativa",
-        "Prompts estruturados com Gemini AI para análise de gatilhos de engajamento e retenção."
-      ],
-      [
-        "Orquestração por Personas",
-        "Adaptação de roteiros para os 4 perfis de hóspedes com tom de voz personalizado."
-      ],
-      [
-        "Fila de Aprovação (HITL)",
-        "Painel interativo para o time revisar, editar e aprovar os roteiros finais."
-      ]
+      ["Quem comanda", "Um service worker recebe o clique e os atalhos e é o único que grava os dados, numa fila, para nenhum trecho se perder."],
+      ["Quem escuta", "Um documento invisível (offscreen) segura a captura de áudio e vídeo, corta os trechos e chama as APIs de transcrição."],
+      ["O que eu vejo", "Um painel lateral com o caderno da aula, a busca, os downloads, a apostila e um chat sobre o conteúdo."],
+      ["A ponte com o Notion", "Um Cloudflare Worker faz o login no Notion, para a chave secreta não ficar dentro da extensão."]
     ],
-    "gallery": [
-      "Arquitetura: fluxo de dados, personas e esteira de aprovação",
-      "Estrutura do roteiro: ganchos, desenvolvimento e conversão"
-    ],
-    "link": "https://github.com/leticiamendesfr",
-    "linkText": "Ver no GitHub",
-    "note": "Concebido a partir de vivências operacionais no setor de hospitalidade e no ecossistema El Misti.",
+    "gallery": ["Gravando ao vivo: o vídeo à esquerda e o painel lateral transcrevendo, com o minuto de cada trecho", "A transcrição pronta, com o tempo de cada trecho e o campo para anotar no minuto da aula", "Os slides: a extensão guarda a tela quando ela muda, com o trecho falado naquele momento e um botão para voltar ao ponto do vídeo", "A apostila gerada da mesma aula: resumo, capítulos com tempo, texto dos slides, checklist e perguntas de revisão", "O caminho de uma aula dentro da extensão"],
+    "link": "",
+    "linkText": "",
+    "note": "Projeto pessoal, que uso de verdade nos meus estudos. Os prints são de uma gravação real da primeira aula do curso gratuito de MySQL do Curso em Vídeo, no YouTube.",
     "decisions": [
-      [
-        "Human-in-the-Loop Obrigatório",
-        "Garantir revisão humana editorial antes de qualquer publicação para manter o tom de voz autêntico."
-      ],
-      [
-        "Foco em Personas",
-        "Substituir posts genéricos por roteiros direcionados às motivações reais de cada tipo de hóspede."
-      ],
-      [
-        "Testes A/B de Ganchos",
-        "Testar diferentes abordagens nos primeiros 3 segundos para maximizar a retenção do público."
-      ]
+      ["Só começa pelo ícone", "O Chrome só libera a captura da aba com um gesto da pessoa; por isso a gravação começa pelo ícone ou atalho, não por um botão do painel."],
+      ["Corte nas pausas da fala", "Os trechos são cortados no silêncio, entre 25 e 42 segundos, para não partir palavras no meio."],
+      ["Um único lugar grava os dados", "Só o service worker escreve no armazenamento, numa fila, para dois trechos não se atropelarem."],
+      ["Print só quando o slide muda", "Economiza armazenamento e cota da API sem perder nenhum slide."]
     ],
     "validation": [
-      [
-        "Engenharia de Prompt Estruturada",
-        "Validação de saídas consistentes em JSON e roteiros detalhados cena a cena."
-      ],
-      [
-        "Alinhamento de Marca",
-        "Critérios objetivos de tom de voz e conformidade com diretrizes do setor."
-      ]
+      ["Gravação real", "Os prints vêm de uma gravação de verdade da aula 1 de MySQL do Curso em Vídeo: 4 trechos, 2 slides e apostila gerada."],
+      ["Uso diário", "Uso a extensão nos meus estudos; a versão atual é a 2.16."]
     ],
-    "resources": [
-      [
-        "Abrir Arquitetura do Sistema",
-        "hostel-architecture.svg"
-      ],
-      [
-        "Abrir Estrutura de Roteiro",
-        "hostel-script-structure.svg"
-      ]
-    ],
+    "resources": [["Ver a extensão gravando", "aulas-gravando.jpg"], ["Ver print da transcrição", "aulas-transcricao.jpg"], ["Ver print dos slides", "aulas-slides.jpg"], ["Ver print da apostila", "aulas-apostila.jpg"], ["Abrir o diagrama", "aulas-architecture.svg"]],
     "brief": {
-      "problem": "Como criar roteiros de vídeos curtos de forma rápida, estruturada e conectada aos perfis reais de hóspedes?",
-      "delivery": "Laboratório de IA para decodificação de ganchos, segmentação por 4 personas e geração de roteiros com testes A/B e aprovação humana.",
-      "focus": "IA Generativa → Engenharia de Prompt → Segmentação por Personas → Human-in-the-Loop",
-      "learning": "Usar agentes de IA para transformar referências criativas em um processo de produção repetível e mensurável."
+      "problem": "Como revisar um curso em vídeo sem precisar assistir tudo de novo?",
+      "delivery": "Uma extensão que transcreve a aula, marca o tempo, guarda os slides e gera uma apostila no Notion.",
+      "focus": "Aula → Transcrição → Caderno pesquisável → Apostila → Notion",
+      "learning": "Construir algo útil dentro dos limites do Chrome e das cotas gratuitas, sem perder nenhum trecho da aula."
     }
   }
 };

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="DM Sans, Arial, sans-serif">
+<rect width="960" height="360" fill="#0a2936"/>
+<g fill="#eae9dc" stroke="#21c8f0" stroke-width="2">
+<rect x="30" y="120" width="160" height="110" rx="6"/><rect x="250" y="120" width="180" height="110" rx="6"/><rect x="490" y="120" width="180" height="110" rx="6"/><rect x="730" y="50" width="200" height="110" rx="6"/><rect x="730" y="200" width="200" height="110" rx="6"/>
+</g>
+<g fill="#0b0e0f" font-size="17" font-weight="700" text-anchor="middle">
+<text x="110" y="160">Aba da aula</text><text x="340" y="160">Captura (offscreen)</text><text x="580" y="160">Transcrição</text><text x="830" y="90">Caderno + busca</text><text x="830" y="240">Apostila → Notion</text>
+</g>
+<g fill="#33403f" font-size="13" text-anchor="middle">
+<text x="110" y="185">qualquer site</text><text x="110" y="203">com vídeo</text>
+<text x="340" y="185">áudio + tela da aba,</text><text x="340" y="203">corte no silêncio</text>
+<text x="580" y="185">Gemini ou Whisper,</text><text x="580" y="203">troca de chave em erro</text>
+<text x="830" y="115">texto no minuto exato,</text><text x="830" y="133">slides e anotações</text>
+<text x="830" y="265">Gemini resume;</text><text x="830" y="283">OAuth publica</text>
+</g>
+<g stroke="#21c8f0" stroke-width="3" fill="none"><path d="M190 175h52M430 175h52M670 160l52-50M670 190l52 50"/></g>
+<text x="30" y="40" fill="#21c8f0" font-size="22" font-family="VT323, monospace">extensão de aulas / Chrome (Manifest V3)</text>
+</svg>

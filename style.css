@@ -84,3 +84,11 @@ body:after{content:'';position:fixed;inset:-3%;z-index:-1;pointer-events:none;op
 @keyframes desktop-tab-open{from{opacity:.35;translate:0 5px}to{opacity:1;translate:0 0}}
 .motion-off #project-view,.motion-off .detail-panel{animation:none!important}
 @media(prefers-reduced-motion:reduce){#project-view,.detail-panel{animation:none!important}.desktop-shortcuts a svg,.case-link span{transition:none!important}}
+
+.cover-type{justify-content:flex-start}.cover-type-cyan{background:#21c8f0;color:var(--ink)}.cover-type-dark{background:#0c3949;color:#eae9dc}
+.type-cover{display:flex;flex-direction:column;gap:6px;padding:0 28px;margin-top:-14px}
+.type-cover small{font:18px var(--pixel);opacity:.8}.type-cover b{font:400 clamp(40px,4.4vw,58px)/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.type-cover i{font:normal 44px var(--pixel)}.type-cover em{font:30px var(--hand);font-style:normal}
+.cover-type-dark i,.cover-type-dark em{color:#37d3f5}
+.cover-type .cover-file-name{background:var(--ink);color:var(--paper);padding:0 6px}.cover-type .file-extension{display:none}
+.cover-type-paper{background:#eae9dc;color:var(--ink)}.cover-type-paper i{color:#d62728}
