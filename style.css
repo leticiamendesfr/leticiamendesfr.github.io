@@ -93,8 +93,8 @@ body:after{content:'';position:fixed;inset:-3%;z-index:-1;pointer-events:none;op
 .cover-type .cover-file-name{background:var(--ink);color:var(--paper);padding:0 6px}.cover-type .file-extension{display:none}
 .cover-type-paper{background:#eae9dc;color:var(--ink)}.cover-type-paper i{color:#d62728}
 
-/* celular: hero em fluxo normal, sem sobreposição */
-@media(max-width:700px){
+/* celular e tablet: hero em fluxo normal, sem sobreposição */
+@media(max-width:900px){
 .desktop-stage{height:auto!important;min-height:0!important;max-height:none!important;display:flex;flex-direction:column;gap:30px;padding:24px 23px 20px}
 .desktop-shortcuts,.hero-copy,.hero-collage,.stage-bottom{position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;translate:none!important;transform:none!important}
 .desktop-shortcuts{display:flex;justify-content:center;gap:12px}
@@ -102,3 +102,63 @@ body:after{content:'';position:fixed;inset:-3%;z-index:-1;pointer-events:none;op
 .stage-bottom{flex-wrap:wrap}
 }
 #edit-images[hidden]{display:none!important}
+
+/* paleta creme + azul (cartaz Ogilvy); fontes mantidas */
+:root{color-scheme:light;--bg:#fcf7e9;--blue:#2f3fae;--cyan:#2f3fae;--ink:#2f3fae;--paper:#fffbf1;--muted:#5d68a8}
+body{background:#fcf7e9;color:#2f3fae}
+body:before,body:after,.motion-enabled body:after{background:none!important;animation:none!important}
+.desktop-menu{background:#fcf7e9;border-bottom-color:#2f3fae;color:#2f3fae}
+.desktop-menu a,.desktop-menu nav a,.desktop-brand{color:#2f3fae}
+.hero-copy h1,.hero-description,.hero-project-link,.desktop-shortcuts a,.stage-bottom,.section-heading h2,.section-heading>p,.tape-label,footer,footer a{color:#2f3fae}
+.hero-project-link{border-color:#2f3fae}
+.stage-bottom{border-top-color:#2f3fae}
+.stage-bottom i{background:#2f3fae}
+.glitch-title:before,.glitch-title:after{display:none}
+.retro-window{border-color:#2f3fae;box-shadow:6px 6px #2f3fae}
+.profile-window{box-shadow:6px 6px #2f3fae}
+.titlebar{background:#2f3fae;color:#fcf7e9}
+.titlebar-lines{border-bottom-color:#fcf7e9}
+.profile-card-body,.about-body,.project-window-body{background:#fffbf1;color:#2f3fae}
+.cover-type-cyan{background:#2f3fae;color:#fcf7e9}
+.cover-type-cyan i{color:#fcf7e9}
+.cover-type-dark{background:#e9e4f7;color:#2f3fae}
+.cover-type-dark i,.cover-type-dark em{color:#2f3fae}
+.cover-type-paper{background:#fffbf1;color:#2f3fae}
+.taskbar{background:#f1ead6;border-top-color:#2f3fae;box-shadow:none;color:#2f3fae}
+:root{--chrome:#efe7cf;--chrome-light:#fffbf1;--chrome-shadow:#2f3fae}
+.retro-window,#project-view{border-color:#2f3fae}
+.project-grid{background:#fffbf1;border-color:#2f3fae33}
+.project-filters button[aria-pressed=true]{background:#2f3fae;color:#fcf7e9;box-shadow:none}
+.project-filters button,.detail-tabs button{color:#2f3fae}
+.detail-tabs button,.gallery-slot{background:#efe7cf}
+.window-button,.window-symbol{background:#fcf7e9;color:#2f3fae}
+.cover-type-dark{background:#2f3fae;color:#fcf7e9}
+.cover-type-dark i,.cover-type-dark em{color:#fcf7e9}
+.cover-type-paper i{color:#2f3fae}
+.cover-file-name{background:#2f3fae!important;color:#fcf7e9!important}
+#motion-toggle{color:#5d68a8}
+.taskbar time{border-color:#2f3fae}
+#project-view::backdrop{background:#2f3fae40;backdrop-filter:blur(2px)}
+.project-brief,.project-brief li,.flow-explorer{background:#f5eedb!important}
+.flow-explorer button{background:#efe7cf!important;color:#2f3fae}
+.flow-explorer span,.flow-controls button[aria-pressed=true]>span{background:#2f3fae!important;border-color:#2f3fae!important;color:#fcf7e9!important}
+.flow-track{background:#d9d3f0!important}
+.flow-track i{background:#2f3fae!important}
+.architecture-image{background:#fffbf1}
+.project-brief small,.project-brief span,.project-brief dt,.detail-facts dt,.project-meta,.project-card-meta{color:#5d68a8!important}
+#fundo-dados{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.fundo-nota{font:15px/1.4 var(--pixel);color:#5d68a8;margin:0;padding:0 8%;max-width:900px}
+@media(min-width:901px){.desktop-stage{min-height:800px}}
+/* capas: texto à esquerda, ilustração em traço à direita (feita com dados reais de cada projeto) */
+.cover-type{position:relative;overflow:hidden}
+.cover-type:after{content:'';position:absolute;top:0;right:0;bottom:0;width:50%;background:var(--arte) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+.cover-type .type-cover{position:relative;z-index:1;max-width:66%}
+.cover-type .type-cover b{font-size:clamp(25px,2.8vw,40px)}
+.cover-type .type-cover em{font-size:clamp(19px,1.8vw,26px);white-space:nowrap}
+.cover-type .cover-file-name{z-index:2}
+a[href="#projeto/study-agent"]{--arte:url('study-workflow.svg')}
+a[href="#projeto/clickbus"]{--arte:url('capa-clickbus.svg')}
+a[href="#projeto/fraude"]{--arte:url('capa-fraude.svg')}
+a[href="#projeto/aulas"]{--arte:url('capa-aulas.svg')}
+@media(max-width:430px){.cover-type .type-cover{padding-left:20px}.cover-type .type-cover b{font-size:22px}.cover-type .type-cover em{font-size:17px}}
+@media(max-width:430px){.cover-type-paper:after,.cover-type-dark:after{width:44%;background-size:100% auto;background-position:right bottom 6px;-webkit-mask-image:none;mask-image:none}}
